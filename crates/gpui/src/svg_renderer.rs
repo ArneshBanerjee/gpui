@@ -295,7 +295,9 @@ impl SvgRenderer {
 }
 
 impl ParsedSvg {
-    pub(crate) fn intrinsic_size(&self) -> Size<f32> {
+    /// The width and height that the document declares, in SVG user units and
+    /// before any scaling. Use it to lay out an SVG before rasterizing it.
+    pub fn intrinsic_size(&self) -> Size<f32> {
         let dimensions = self.tree.size();
         size(dimensions.width(), dimensions.height())
     }
@@ -688,6 +690,16 @@ mod tests {
             )),
             0
         );
+    }
+
+    #[test]
+    fn parsed_svg_reports_its_declared_size() -> Result<()> {
+        let svg = test_renderer().parse_svg(
+            br#"<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 12 8"></svg>"#,
+        )?;
+
+        assert_eq!(svg.intrinsic_size(), Size::new(120., 80.));
+        Ok(())
     }
 
     #[test]
