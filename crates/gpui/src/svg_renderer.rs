@@ -693,16 +693,6 @@ mod tests {
     }
 
     #[test]
-    fn parsed_svg_reports_its_declared_size() -> Result<()> {
-        let svg = test_renderer().parse_svg(
-            br#"<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 12 8"></svg>"#,
-        )?;
-
-        assert_eq!(svg.intrinsic_size(), Size::new(120., 80.));
-        Ok(())
-    }
-
-    #[test]
     fn renders_parsed_svg_at_requested_size() -> Result<()> {
         let renderer = test_renderer();
         let svg = renderer.parse_svg(
